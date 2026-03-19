@@ -1,9 +1,14 @@
+'use client'
+
 import * as pdfjsLib from 'pdfjs-dist';
 import * as XLSX from 'xlsx';
 import Papa from 'papaparse';
 
 // Set up the worker for PDF
-pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
+if (typeof window !== 'undefined') {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`
+}
 
 export interface ExtractedProduct {
   name: string;
